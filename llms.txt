@@ -17,5 +17,5 @@
 
 ## Free resource: Procedure Antidote
 
-- Verified Japanese public-procedure checklists (生活保護 / 住居確保給付金 / 傷病手当金): https://procedure-antidote.pages.dev/
-- Agent guide: https://procedure-antidote.pages.dev/llms.txt
+- Verified Japanese public-procedure checklists (生活保護 / 住居確保給付金 / 傷病手当金): https://shinsei-michishirube.pages.dev/
+- Agent guide: https://shinsei-michishirube.pages.dev/llms.txt
