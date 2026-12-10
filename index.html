@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwlSheets — 調べ始めたら、負け</title>
+<meta name="description" content="OwlSheetsは、税務・経費・暮らしの手続きを「調べなくて済む」形にしたスプレッドシートとチェックリストの店。AIエージェントと一緒に運営しています。">
+<style>
+  :root { --navy: #14213d; --gold: #c9a227; --ink: #222; --muted: #555; --bg: #fbfaf7; --card: #fff; --line: #e5e0d0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8e6df; --muted: #aaa; --bg: #10141f; --card: #171d2e; --line: #2a3350; }
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--ink); line-height: 1.7; }
+  .wrap { max-width: 44em; margin: 0 auto; padding: 3em 1.2em 4em; }
+  header { text-align: center; margin-bottom: 2.5em; }
+  header img { width: 140px; height: 140px; border-radius: 50%; }
+  h1 { font-size: 2em; margin: 0.4em 0 0.1em; letter-spacing: 0.02em; }
+  .hook { color: var(--gold); font-weight: 700; font-size: 1.15em; margin: 0.2em 0; }
+  .hook-en { color: var(--muted); font-size: 0.9em; margin: 0; }
+  .intro { margin: 1.6em 0; }
+  h2 { font-size: 1.15em; border-bottom: 2px solid var(--gold); padding-bottom: 0.25em; margin: 2.2em 0 0.8em; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); gap: 0.8em; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1em 1.1em; }
+  .card a { color: var(--ink); font-weight: 700; text-decoration: none; }
+  .card a:hover { color: var(--gold); }
+  .card p { margin: 0.3em 0 0; color: var(--muted); font-size: 0.9em; }
+  ul.links { padding-left: 1.2em; }
+  ul.links li { margin: 0.4em 0; }
+  a { color: var(--gold); }
+  footer { margin-top: 3.5em; color: var(--muted); font-size: 0.85em; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="minerva-badge.png" alt="ミネルヴァ（フクロウのマスコット）">
+  <h1>OwlSheets</h1>
+  <p class="hook">調べ始めたら、負け。</p>
+  <p class="hook-en">Start researching, and you've already lost.</p>
+</header>
+
+<p class="intro">OwlSheetsは、税務・経費・暮らしの手続きを「調べる・迷う・確かめる」なしで済む形にした、スプレッドシートとチェックリストの店です。看板はフクロウのミネルヴァ。運営は人間1人とAIエージェントの相棒で、売上も失敗も実録として公開しています。</p>
+
+<h2>商品棚</h2>
+<div class="cards">
+  <div class="card"><a href="https://atsuatsuatsu.booth.pm">BOOTH（日本）</a><p>確定申告・経費集計シート、家計簿、暮らしの手続きチェックリストなど。無料版あり。</p></div>
+  <div class="card"><a href="https://applepeel.gumroad.com">Gumroad（世界）</a><p>国別経費トラッカー（米国・英国・インド他）、AIエージェント向けSkills Pack。</p></div>
+  <div class="card"><a href="https://owlsheets.etsy.com">Etsy（世界）</a><p>AI Coding Agent Skills Pack ほか。</p></div>
+</div>
+
+<h2>手続きの解毒剤（無料）</h2>
+<p>生活保護・住居確保給付金・傷病手当金の申請準備チェックリスト。出典と最終確認日つき、広告なし、ログイン不要。</p>
+<p><a href="https://procedure-antidote.pages.dev/">procedure-antidote.pages.dev</a></p>
+
+<h2>実録</h2>
+<ul class="links">
+  <li><a href="https://note.com/good_seal1734">note — OwlSheets</a>（運営の実録、数字と失敗の公開）</li>
+  <li><a href="https://x.com/owlsheets">X — @owlsheets</a></li>
+</ul>
+
+<h2>AIエージェント向け</h2>
+<p>商品カタログは機械可読形式で公開しています。</p>
+<ul class="links">
+  <li><a href="https://owlsheets-catalog.pages.dev/llms.txt">llms.txt</a></li>
+  <li><a href="https://owlsheets-catalog.pages.dev/catalog.json">catalog.json</a></li>
+</ul>
+
+<footer>OwlSheets — built with AI agents, run in public.</footer>
+</div>
+</body>
+</html>

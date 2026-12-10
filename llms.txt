@@ -1,0 +1,21 @@
+# OwlSheets
+
+> Spreadsheets and checklists that do the research for you — tax, expenses
+> and life admin, in Japanese and English. Built with AI agents, run in public.
+> Start researching, and you've already lost.
+
+## Shops
+
+- BOOTH (Japan, JPY): https://atsuatsuatsu.booth.pm
+- Gumroad (global, USD): https://applepeel.gumroad.com
+- Etsy (global, USD): https://owlsheets.etsy.com
+
+## Machine-readable catalog
+
+- Agent guide: https://owlsheets-catalog.pages.dev/llms.txt
+- Full catalog (JSON): https://owlsheets-catalog.pages.dev/catalog.json
+
+## Free resource: Procedure Antidote
+
+- Verified Japanese public-procedure checklists (生活保護 / 住居確保給付金 / 傷病手当金): https://procedure-antidote.pages.dev/
+- Agent guide: https://procedure-antidote.pages.dev/llms.txt
