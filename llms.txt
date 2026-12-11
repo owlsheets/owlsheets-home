@@ -14,8 +14,3 @@
 
 - Agent guide: https://owlsheets-catalog.pages.dev/llms.txt
 - Full catalog (JSON): https://owlsheets-catalog.pages.dev/catalog.json
-
-## Free resource: Procedure Antidote
-
-- Verified Japanese public-procedure checklists (生活保護 / 住居確保給付金 / 傷病手当金): https://shinsei-michishirube.pages.dev/
-- Agent guide: https://shinsei-michishirube.pages.dev/llms.txt
