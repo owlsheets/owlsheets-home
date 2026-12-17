@@ -38,6 +38,13 @@ h2{font-size:.85rem;letter-spacing:.25em;color:var(--brass);border-bottom:1px so
 .card a{color:var(--ink)}
 @container (max-width:34rem){.cards{grid-template-columns:1fr}.card{padding:1rem}}
 .more{color:var(--sub);font-size:.85rem;margin-top:1rem}
+.ask-buttons{display:flex;gap:.8rem;flex-wrap:wrap}
+.ask-button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--thin);padding:.9rem 1.2rem;cursor:pointer}
+.ask-button[aria-expanded="true"]{border-color:var(--brass);color:var(--brass)}
+.ask-answer{border-left:2px solid var(--brass);padding:.2rem 0 .2rem 1rem;margin-top:1.2rem;line-height:1.9}
+.ask-answer p{margin:.4rem 0}
+.ask-answer a{color:var(--ink)}
+.ask-note{color:var(--sub);font-size:.85rem;line-height:1.8}
 .doors{display:flex;gap:1rem;flex-wrap:wrap}
 .door{border:1px solid var(--thin);padding:1rem 1.4rem;text-decoration:none;color:var(--ink)}
 .door small{display:block;color:var(--sub);margin-top:.3rem}
@@ -58,6 +65,27 @@ footer{margin-top:4rem;border-top:1px solid var(--thin);padding-top:1rem;color:v
 <h1>その領収書、丸投げでいい。</h1>
 <p class="lead">その領収書、丸投げでいい。棚は、肩の力を抜くために置いてある。</p>
 <p class="en">Just hand over the receipts. The shelf will carry them.</p>
+<h2>ミネルヴァに聞く</h2>
+<p class="ask-note">答えられないことは、無理に売らず「まだ分からない」と言います。</p>
+<div class="ask-buttons">
+<button class="ask-button" type="button" aria-expanded="false" aria-controls="ask-answer-1">領収書が山になってる</button>
+<button class="ask-button" type="button" aria-expanded="false" aria-controls="ask-answer-2">家計簿が続かない</button>
+<button class="ask-button" type="button" aria-expanded="false" aria-controls="ask-answer-3">どれを買えばいいか分からない</button>
+</div>
+<div class="ask-answer" id="ask-answer-1" hidden><p>その領収書、丸投げでいい。山を見る前に、集計の置き場所を決めよう。</p><p><a href="https://atsuatsuatsu.booth.pm/items/9246622">確定申告・経費集計シート（¥1,480）を見る</a></p></div>
+<div class="ask-answer" id="ask-answer-2" hidden><p>続かないのは意志のせいじゃない。記録する場所が遠いだけだよ。</p><p><a href="https://note.com/hoosukee/n/n40a59f986687">家計簿シート（¥680）を見る</a></p></div>
+<div class="ask-answer" id="ask-answer-3" hidden><p>無理に買わなくていい。まず記録を見て、今夜やめたいことを一つ選ぼう。</p><p><a href="https://note.com/hoosukee">記録は note で見る</a></p></div>
+<script>
+document.querySelectorAll('.ask-button').forEach(function(button){
+button.addEventListener('click',function(){
+var answer=document.getElementById(button.getAttribute('aria-controls'));
+var open=button.getAttribute('aria-expanded')==='true';
+document.querySelectorAll('.ask-button').forEach(function(other){other.setAttribute('aria-expanded','false')});
+document.querySelectorAll('.ask-answer').forEach(function(other){other.hidden=true});
+if(!open){button.setAttribute('aria-expanded','true');answer.hidden=false}
+});
+});
+</script>
 <h2>今夜の三点</h2>
 <div class="cards">
 <article class="card"><div class="stop">今夜やめられること：領収書の山と格闘</div><div class="name">確定申告・経費集計シート</div><div class="what">調べなくていいこと：勘定科目と集計の手順。約5時間が約10分に。</div><div class="price">¥1,480</div><p><a href="https://atsuatsuatsu.booth.pm/items/9246622">BOOTHで見る</a></p></article>
