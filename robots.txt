@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://owlsheets.pages.dev/sitemap.xml
