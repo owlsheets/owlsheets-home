@@ -1,72 +1,87 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>Hoosuke（旧OwlSheets） — その領収書、丸投げでいい</title>
-<meta name="description" content="Hoosuke（旧OwlSheets）は、税務・経費・暮らしの手続きを「調べなくて済む」形にしたスプレッドシートとチェックリストの店。AIエージェントと一緒に運営しています。">
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoosuke｜その領収書、丸投げでいい。経費集計シートと手続きの道具屋</title>
+<meta name="description" content="Hoosuke（旧OwlSheets）は、税務・経費・暮らしの手続きを「調べなくて済む」形にしたスプレッドシートとチェックリストの店。入口は確定申告・経費集計シート¥1,480。AIエージェントと一緒に運営し、実録も公開しています。">
+<link rel="canonical" href="https://owlsheets.pages.dev/">
 <link rel="icon" href="minerva-badge.png">
+<meta property="og:title" content="Hoosuke｜その領収書、丸投げでいい。">
+<meta property="og:description" content="調べる時間を消す道具屋。入口は確定申告・経費集計シート¥1,480。実録も公開しています。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://owlsheets.pages.dev/">
+<meta property="og:site_name" content="Hoosuke">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://owlsheets.pages.dev/minerva-badge.png">
+<meta name="twitter:card" content="summary">
 <style>
-:root{
-color-scheme:light dark;
---paper:light-dark(#f6f1e7,#0e1422);
---ink:light-dark(#14213d,#f4efe6);
---sub:light-dark(#5c6478,#a8b0c0);
---brass:light-dark(#9a741f,#d4b15a);
---line:light-dark(#e6dcc8,#243044);
---thin:light-dark(#e4d3a2,#3d3424);
-accent-color:var(--brass);
-}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
-::selection{background:var(--thin)}
-:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-.wrap{max-width:72rem;margin:0 auto;display:flex;min-height:100dvh}
-.side{width:8rem;border-right:1px solid var(--thin);padding:2rem 1rem;display:flex;flex-direction:column;align-items:center;text-align:center}
-.side img{width:72px;height:72px;border-radius:50%}
-.side .label{font-size:.65rem;letter-spacing:.15em;color:var(--sub);margin-top:1rem;line-height:1.8}
-.side .num{margin-top:auto;font-size:1rem;color:var(--brass)}
-main{flex:1;padding:clamp(2rem,6vw,3rem) clamp(1.2rem,5vw,2.5rem);max-width:56rem;container-type:inline-size}
-.shop{font-size:.8rem;letter-spacing:.3em;color:var(--sub)}
-h1{font-size:clamp(2rem,7cqw,2.6rem);margin:.6rem 0;line-height:1.3;text-wrap:balance}
-.lead{font-size:1.1rem;line-height:2;text-wrap:pretty}
-.en{color:var(--sub);font-style:italic}
-h2{font-size:.85rem;letter-spacing:.25em;color:var(--brass);border-bottom:1px solid var(--thin);padding-bottom:.5rem;margin-top:3rem}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f6f1e7;color:#14213d;font-family:sans-serif;max-width:820px;margin:0 auto;padding:0 20px 48px;font-size:1.125rem;line-height:1.85;overflow-wrap:break-word}
+.site-header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;border-bottom:5px solid #9a741f;padding:18px 0 14px}
+.site-header img{width:48px;height:48px;border-radius:50%}
+.site-name{color:#14213d;font-size:1.35rem;font-weight:bold;line-height:1.4;text-decoration:none}
+.site-name:hover{text-decoration:underline;text-underline-offset:.18em}
+.site-tagline{color:#5c6478;font-size:.95rem;line-height:1.5}
+.back-nav{margin:14px 0 4px}
+.back-link{display:inline-block;padding:8px 0;color:#7a5c14;text-underline-offset:.18em}
+main{display:block}
+h1{font-size:2.15rem;line-height:1.35;margin:.35em 0 .5em}
+h2{font-size:1.4rem;line-height:1.5;margin-top:2.2em;border-left:5px solid #9a741f;padding-left:.55em}
+p,li{margin-top:.65em;margin-bottom:.65em}
+a{color:#7a5c14;text-underline-offset:.16em}
+a:focus-visible,button:focus-visible{outline:3px solid #9a741f;outline-offset:3px}
+.summary{background:#fff8e6;border-left:6px solid #9a741f;padding:16px 18px;margin:20px 0 28px}
+.summary p{margin:.35em 0}
+.date,.small{font-size:.9rem;color:#5c6478}
+.en{color:#5c6478;font-style:italic}
+.entry{background:#fffdf6;border:2px solid #9a741f;border-radius:10px;padding:18px;margin:1em 0}
+.entry .price{font-size:1.5rem;font-weight:bold;color:#7a5c14}
+.entry a.buy{display:inline-block;background:#14213d;color:#f6f1e7;padding:.8em 1.4em;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:.5em}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:1rem}
-.card{border:1px solid var(--line);padding:1.2rem}
-.card .stop{font-size:.7rem;color:var(--brass);letter-spacing:.1em}
-.card .name{font-weight:bold;margin:.6rem 0;line-height:1.6}
-.card .what{font-size:.85rem;color:var(--sub);line-height:1.8}
-.card .price{color:var(--brass);margin-top:.8rem}
-.card a{color:var(--ink)}
-@container (max-width:34rem){.cards{grid-template-columns:1fr}.card{padding:1rem}}
-.more{color:var(--sub);font-size:.85rem;margin-top:1rem}
+.card{background:#fffdf6;border:1px solid #e6dcc8;border-radius:10px;padding:16px}
+.card .stop{font-size:.85rem;color:#7a5c14}
+.card .name{font-weight:bold;margin:.5em 0;line-height:1.6}
+.card .what{font-size:.95rem;color:#5c6478;line-height:1.8}
+.card .price{color:#7a5c14;font-weight:bold;margin-top:.6em}
 .ask-buttons{display:flex;gap:.8rem;flex-wrap:wrap}
-.ask-button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--thin);padding:.9rem 1.2rem;cursor:pointer}
-.ask-button[aria-expanded="true"]{border-color:var(--brass);color:var(--brass)}
-.ask-answer{border-left:2px solid var(--brass);padding:.2rem 0 .2rem 1rem;margin-top:1.2rem;line-height:1.9}
-.ask-answer p{margin:.4rem 0}
-.ask-answer a{color:var(--ink)}
-.ask-note{color:var(--sub);font-size:.85rem;line-height:1.8}
+.ask-button{font:inherit;color:#14213d;background:#fffdf6;border:1px solid #d8c690;border-radius:6px;padding:.8em 1.1em;cursor:pointer}
+.ask-button[aria-expanded="true"]{border-color:#9a741f;color:#7a5c14;font-weight:bold}
+.ask-answer{border-left:4px solid #9a741f;padding:.2em 0 .2em 1em;margin-top:1.2em}
 .doors{display:flex;gap:1rem;flex-wrap:wrap}
-.door{border:1px solid var(--thin);padding:1rem 1.4rem;text-decoration:none;color:var(--ink)}
-.door small{display:block;color:var(--sub);margin-top:.3rem}
-.temp b{font-size:1.4rem}
-.links a{color:var(--ink);margin-right:1.5rem}
-footer{margin-top:4rem;border-top:1px solid var(--thin);padding-top:1rem;color:var(--sub);font-size:.8rem;line-height:2}
-@media (prefers-reduced-motion:no-preference){
-@supports (animation-timeline:view()){
-.card,.door{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
-@keyframes rise{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
-}
-}
-@media(max-width:640px){.wrap{flex-direction:column}.side{width:auto;border-right:none;border-bottom:1px solid var(--thin);flex-direction:row;justify-content:space-between;padding:1rem}.side .num{margin:0}}
-</style></head><body><div class="wrap">
-<aside class="side"><img src="minerva-badge.png" alt="ミネルヴァ" width="72" height="72"><div class="label">HOOSUKE<br>実録</div><div class="num">28 / ¥0</div></aside>
+.door{background:#fffdf6;border:1px solid #d8c690;border-radius:10px;padding:1rem 1.4rem;text-decoration:none;color:#14213d}
+.door small{display:block;color:#5c6478;margin-top:.3rem}
+.links a{margin-right:1.5rem}
+footer{margin-top:3.5em;border-top:1px solid #e6dcc8;padding-top:1em;color:#5c6478;font-size:.9rem;line-height:2}
+img{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<header class="site-header">
+<img src="minerva-badge.png" alt="ミネルヴァ" width="48" height="48">
+<a class="site-name" href="./">Hoosuke</a>
+<span class="site-tagline">その領収書、丸投げでいい。</span>
+</header>
+<nav class="back-nav"><a class="back-link" href="./">← Hoosuke トップへ戻る</a></nav>
 <main>
-<div class="shop">HOOSUKE（旧OWLSHEETS）</div>
 <h1>その領収書、丸投げでいい。</h1>
-<p class="lead">その領収書、丸投げでいい。棚は、肩の力を抜くために置いてある。</p>
+<div class="summary">
+<p><strong>結論：</strong>調べる時間を消す道具屋です。入口は確定申告・経費集計シート（¥1,480）1つ。棚は、肩の力を抜くために置いてあります。</p>
 <p class="en">Just hand over the receipts. The shelf will carry them.</p>
+<p>実録：公開してから24日 · 商品 28 · 売上 未取得（2026-12-17確認時点 ¥0） · 最終更新 2026-12-22</p>
+</div>
+
+<h2>まず、これ1つ</h2>
+<div class="entry">
+<p class="name"><strong>確定申告・経費集計シート</strong></p>
+<p>今夜やめられること：領収書の山と格闘。調べなくていいこと：勘定科目と集計の手順。約5時間が約10分に。</p>
+<p class="price">¥1,480</p>
+<p><a class="buy" href="https://atsuatsuatsu.booth.pm/items/9246622">BOOTHで見る</a></p>
+</div>
+
 <h2>ミネルヴァに聞く</h2>
-<p class="ask-note">答えられないことは、無理に売らず「まだ分からない」と言います。</p>
+<p class="small">答えられないことは、無理に売らず「まだ分からない」と言います。選んだことは記録しません。</p>
 <div class="ask-buttons">
 <button class="ask-button" type="button" aria-expanded="false" aria-controls="ask-answer-1">領収書が山になってる</button>
 <button class="ask-button" type="button" aria-expanded="false" aria-controls="ask-answer-2">家計簿が続かない</button>
@@ -86,21 +101,29 @@ if(!open){button.setAttribute('aria-expanded','true');answer.hidden=false}
 });
 });
 </script>
+
 <h2>今夜の三点</h2>
 <div class="cards">
 <article class="card"><div class="stop">今夜やめられること：領収書の山と格闘</div><div class="name">確定申告・経費集計シート</div><div class="what">調べなくていいこと：勘定科目と集計の手順。約5時間が約10分に。</div><div class="price">¥1,480</div><p><a href="https://atsuatsuatsu.booth.pm/items/9246622">BOOTHで見る</a></p></article>
 <article class="card"><div class="stop">今夜やめられること：特約条項の読み解き</div><div class="name">防衛調達の中小企業向け点検表</div><div class="what">調べなくていいこと：公式資料の所在と確認の順番。限定5部。</div><div class="price">¥100</div><p><a href="https://note.com/hoosukee/n/n3dee5f3e873e">noteで見る</a></p></article>
 <article class="card"><div class="stop">今夜やめられること：AIエージェントの型作り</div><div class="name">AI Coding Agent Skills Pack</div><div class="what">調べなくていいこと：検証済みスキル7点の組み立て。</div><div class="price">$29</div><p><a href="https://www.etsy.com/jp/listing/4636224793/ai-coding-agent-skills-pack-7-verified">Etsyで見る</a></p></article>
 </div>
-<p class="more">ほか25点は目録へ。</p>
+<p class="small">ほか25点は目録へ。</p>
+
 <h2>三つの出口</h2>
 <div class="doors">
 <a class="door" href="https://atsuatsuatsu.booth.pm">BOOTH<small>国内で今すぐ</small></a>
 <a class="door" href="https://applepeel.gumroad.com">Gumroad<small>英語圏の棚</small></a>
 <a class="door" href="https://owlsheets.etsy.com">Etsy<small>贈り物として探す人</small></a>
 </div>
-<h2>実録</h2>
-<p class="temp">公開してから24日 · 商品 28 · 売上 未取得（2026-12-17確認時点 <b>¥0</b>） · 最終更新 2026-12-22</p>
-<p class="links"><a href="https://note.com/hoosukee">記録は note</a><a href="https://x.com/hoosukee">短い更新は X</a></p>
-<footer>機械向け: <a href="llms.txt">llms.txt</a> · <a href="https://owlsheets-catalog.pages.dev/catalog.json">catalog.json</a><br>Hoosuke（旧OwlSheets）— 表と手続きで、調べる時間を消す道具屋。</footer>
-</main></div></body></html>
+
+<h2>実録と記録</h2>
+<p>公開してから24日 · 商品 28 · 売上 未取得（2026-12-17確認時点 <b>¥0</b>） · 最終更新 2026-12-22</p>
+<p class="links"><a href="https://note.com/hoosukee">記録は note</a><a href="https://x.com/hoosukee">短い更新は X</a><a href="https://hoosukee.substack.com">長文は Substack</a></p>
+<p class="small">更新履歴：2026-12-22 道しるべ2サイトと同じ型（共通ヘッダー・戻るリンク・冒頭で結論）へ作り直し。sitemap.xmlを新設。</p>
+
+<nav class="back-nav"><a class="back-link" href="./">← Hoosuke トップへ戻る</a></nav>
+<footer>機械向け: <a href="llms.txt">llms.txt</a> · <a href="https://owlsheets-catalog.pages.dev/catalog.json">catalog.json</a> · <a href="sitemap.xml">sitemap.xml</a><br>Hoosuke（旧OwlSheets）— 表と手続きで、調べる時間を消す道具屋。</footer>
+</main>
+</body>
+</html>
